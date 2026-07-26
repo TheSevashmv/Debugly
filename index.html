@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Debugly</title>
+  <link rel="icon" type="image/svg+xml" href="logo.svg">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/theme/dracula.min.css">
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <img id="logo" src="logo.svg" alt="Logo de Debugly">
+      <h1>debugly</h1>
+    </div>
+    <button id="theme-toggle">🌙 modo claro</button>
+  </header>
+
+  <main>
+    <p>Pega tu código y te decimos qué está mal.</p>
+
+    <div class="lang-picker">
+      <img id="lang-logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" alt="logo del lenguaje">
+      <select id="lang-select">
+        <option value="javascript">JavaScript</option>
+        <option value="python">Python</option>
+        <option value="java">Java</option>
+        <option value="cpp">C++</option>
+      </select>
+    </div>
+
+    <p id="uses-counter">Análisis gratis restantes: 5</p>
+
+    <textarea id="code-input" placeholder="Pega tu código aquí..."></textarea>
+
+    <button id="analyze-btn">Analizar código</button>
+
+    <div id="results"></div>
+  </main>
+
+  <div id="paywall" class="paywall-overlay hidden">
+    <div class="paywall-card">
+      <div class="paywall-icon">🔒</div>
+      <h2>Se acabaron tus análisis gratis</h2>
+      <p id="paywall-msg">Usaste tus 5 análisis gratis del día.</p>
+      <button id="paywall-premium-btn">✨ Hazte Premium</button>
+      <button id="paywall-wait-btn">Prefiero esperar</button>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/javascript/javascript.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/python/python.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/clike/clike.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
